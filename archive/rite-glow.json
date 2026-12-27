@@ -1,0 +1,11 @@
+{
+  "id": "rite-glow",
+  "type": "rite",
+  "mark": "✦",
+  "title": "GLOW",
+  "body": "You are briefly lit from inside. This is not enlightenment. It is a courtesy.",
+  "cycle": 1,
+  "ego": 24,
+  "push": 150,
+  "order": 1
+}

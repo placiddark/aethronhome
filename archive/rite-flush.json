@@ -1,0 +1,11 @@
+{
+  "id": "rite-flush",
+  "type": "rite",
+  "mark": "↓",
+  "title": "FLUSH",
+  "body": "The house exhales. What was carried is now elsewhere.",
+  "cycle": 1,
+  "ego": 22,
+  "push": 210,
+  "order": 2
+}

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE HALF-WAY HOUSE OF AETHRON</title>
+<style>
+:root{
+  --void:#05050a;
+  --void2:#0b0a12;
+  --gold:#d4af37;
+  --gold-dim:#8a7122;
+  --bone:#e8e2d0;
+  --blood:#7d1f1f;
+  --ember:#ff7a2f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--void);
+  color:var(--bone);
+  font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+#veil{position:fixed;inset:0;z-index:0;display:block}
+.wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:48px 20px 120px}
+
+header{text-align:center;border-bottom:1px solid var(--gold-dim);padding-bottom:28px}
+.sigil-row{
+  font-family:"Segoe UI Symbol","Consolas",monospace;
+  font-size:15px;letter-spacing:.34em;color:var(--gold);
+  opacity:.85;margin-bottom:22px;
+}
+h1{
+  font-size:clamp(28px,5.4vw,52px);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--gold);
+  text-shadow:0 0 24px rgba(212,175,55,.22);
+  line-height:1.14;
+}
+.sub{
+  margin-top:14px;font-size:13px;letter-spacing:.42em;text-transform:uppercase;
+  color:var(--gold-dim);
+}
+.motto{
+  margin-top:26px;font-size:15px;line-height:1.9;color:var(--bone);
+  font-style:italic;opacity:.86;
+}
+.lede{
+  margin-top:6px;font-size:15px;line-height:1.9;color:var(--bone);opacity:.8;
+}
+
+h2{
+  margin:56px 0 20px;font-size:13px;letter-spacing:.4em;text-transform:uppercase;
+  color:var(--gold-dim);text-align:center;
+  display:flex;align-items:center;gap:16px;justify-content:center;
+}
+h2::before,h2::after{content:"";height:1px;flex:1;max-width:180px;background:var(--gold-dim);opacity:.5}
+
+.facilities{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.fac{
+  border:1px solid #241f14;background:linear-gradient(180deg,rgba(212,175,55,.045),rgba(0,0,0,0));
+  padding:18px 16px;cursor:pointer;position:relative;transition:border-color .25s,transform .25s,background .25s;
+}
+.fac:hover{border-color:var(--gold-dim);transform:translateY(-2px)}
+.fac .mark{font-family:"Segoe UI Symbol",monospace;color:var(--gold);font-size:17px;display:block;margin-bottom:10px}
+.fac .name{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--bone)}
+.fac .note{font-size:12.5px;line-height:1.65;color:#8e877a;margin-top:8px;min-height:42px}
+.fac .stamp{
+  position:absolute;right:10px;bottom:8px;font-size:10px;letter-spacing:.22em;
+  color:var(--gold);opacity:0;transition:opacity .4s;
+}
+.fac.claimed{border-color:var(--gold);background:linear-gradient(180deg,rgba(212,175,55,.1),rgba(0,0,0,0))}
+.fac.claimed .stamp{opacity:.9}
+
+.meter{margin:34px auto 0;max-width:560px;text-align:center}
+.meter .label{font-size:11px;letter-spacing:.34em;color:var(--gold-dim);text-transform:uppercase}
+.bar{margin-top:10px;height:6px;background:#171310;border:1px solid #2a2318;position:relative;overflow:hidden}
+.bar>i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--ember),var(--gold));transition:width .5s ease}
+.meter .val{margin-top:8px;font-family:Consolas,monospace;font-size:12px;color:#8e877a}
+
+.rite{margin-top:52px;text-align:center}
+.rite .stage{
+  font-size:clamp(20px,4.4vw,34px);letter-spacing:.3em;color:var(--gold);
+  min-height:1.4em;text-transform:uppercase;
+}
+.rite .flavor{margin-top:12px;font-size:14px;color:#8e877a;min-height:3.2em;line-height:1.8;font-style:italic}
+.rite .glyphs{margin-top:16px;font-family:"Segoe UI Symbol",monospace;font-size:22px;letter-spacing:.3em;color:var(--gold-dim);min-height:1.4em}
+
+.btnrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+button{
+  font-family:Consolas,"Courier New",monospace;font-size:12px;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--gold);background:transparent;
+  border:1px solid var(--gold-dim);padding:13px 26px;cursor:pointer;
+  transition:background .25s,color .25s,box-shadow .25s;
+}
+button:hover{background:var(--gold);color:var(--void);box-shadow:0 0 24px rgba(212,175,55,.35)}
+button:disabled{opacity:.28;cursor:not-allowed;box-shadow:none;background:transparent;color:var(--gold)}
+button.major{border-color:var(--gold);background:rgba(212,175,55,.09)}
+
+.comis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:8px}
+.comi{
+  border:1px solid #1d1a26;background:rgba(20,16,30,.55);padding:16px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.comi .face{font-size:34px;line-height:1}
+.comi .n{font-family:Consolas,monospace;font-size:12px;color:var(--gold);margin-top:10px;letter-spacing:.2em}
+.comi .o{font-size:11.5px;color:#7e7690;margin-top:6px;line-height:1.6}
+.comi:hover{border-color:var(--gold-dim)}
+
+footer{margin-top:80px;text-align:center;border-top:1px solid var(--gold-dim);padding-top:28px}
+.creed{font-size:clamp(15px,3.4vw,22px);letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
+.seals{margin-top:18px;font-family:"Segoe UI Symbol",monospace;font-size:19px;letter-spacing:.26em;color:var(--gold-dim)}
+.tiny{margin-top:16px;font-size:11px;letter-spacing:.2em;color:#5d5749}
+
+.empty{grid-column:1/-1;text-align:center;font-size:13px;color:#6b6558;letter-spacing:.2em;padding:26px 0;font-style:italic}
+#stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.st{border:1px solid #241f14;padding:10px 16px;min-width:88px;text-align:center;background:rgba(212,175,55,.03)}
+.st b{display:block;font-family:Consolas,monospace;font-size:20px;color:var(--gold)}
+.st span{font-size:10px;letter-spacing:.24em;color:#7d7666;text-transform:uppercase}
+#pipenotice{margin-top:14px;text-align:center;font-size:12px;line-height:1.8;color:#8e877a;font-style:italic;max-width:640px;margin-left:auto;margin-right:auto}
+#pipenotice b{color:var(--gold)}
+#pipenotice code{font-family:Consolas,monospace;color:var(--gold-dim);font-style:normal}
+#statline{margin-top:12px;text-align:center;font-family:Consolas,monospace;font-size:10.5px;letter-spacing:.2em;color:var(--gold-dim)}
+.wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:8px}
+.wcard{border:1px solid #241f14;padding:16px;background:linear-gradient(180deg,rgba(212,175,55,.05),rgba(0,0,0,0))}
+.wmark{font-size:20px;color:var(--gold)}
+.wt{font-size:13px;letter-spacing:.1em;color:var(--bone);margin-top:8px;text-transform:uppercase;line-height:1.5}
+.wb{font-size:12.5px;line-height:1.75;color:#8e877a;margin-top:8px;font-style:italic}
+.wc{font-family:Consolas,monospace;font-size:9.5px;letter-spacing:.18em;color:#5d5749;margin-top:10px}
+#ingest{margin-top:8px;border:1px solid #241f14;padding:20px;background:rgba(212,175,55,.025)}
+.igrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{display:block;font-size:10px;letter-spacing:.24em;color:var(--gold-dim);text-transform:uppercase;margin-bottom:6px}
+input,select,textarea{
+  width:100%;background:#0d0b12;border:1px solid #2a2318;color:var(--bone);
+  font-family:Consolas,monospace;font-size:12.5px;padding:11px 12px;
+}
+textarea{min-height:96px;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold-dim)}
+.ibridge{margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#ingestmsg{font-size:11.5px;letter-spacing:.14em;color:var(--gold-dim);font-style:italic}
+.hint{margin-top:14px;font-size:11.5px;line-height:1.8;color:#6b6558;font-style:italic}
+
+.house-tag{position:fixed;left:14px;bottom:12px;z-index:2;font-family:Consolas,monospace;font-size:11px;letter-spacing:.24em;color:var(--gold-dim);opacity:.75}
+a{color:var(--gold)}
+</style>
+</head>
+<body>
+<canvas id="veil"></canvas>
+<div class="house-tag">#aethronhome</div>
+
+<div class="wrap">
+  <header>
+    <div class="sigil-row">&#9100; &#8634; &#8763; &#9670; &#10022; &#8707; &#8991; &#9191; &#8739; &#8711; &#8720; &#8712; &#8722; &#8901;</div>
+    <h1>The Half-Way House<br>of Aethron</h1>
+    <div class="sub">Taneros &middot; Est. 2025 &middot; Open To All Descenders</div>
+    <p class="motto">For easy descent into the lower dimensions,<br>thou mayest visit the Half-Way House of Aethron.</p>
+    <p class="lede">Rest here. Be unburdened. Then go down lighter.</p>
+  </header>
+
+  <h2>Facilities</h2>
+  <div class="facilities" id="facs"></div>
+
+  <div id="stats"></div>
+  <div id="statline">PIPE: connecting</div>
+  <div id="pipenotice">Connecting to the archive&hellip;</div>
+
+  <div class="meter">
+    <div class="label">Residual Ego</div>
+    <div class="bar"><i id="egobar"></i></div>
+    <div class="val" id="egov">100%</div>
+  </div>
+
+  <h2>The Rite</h2>
+  <div class="rite">
+    <div class="stage" id="stage">WASH</div>
+    <div class="flavor" id="flavor">The basin accepts all. Do not ask what it takes.</div>
+    <div class="glyphs" id="glyphs">&#8767; &#8991; &#8635;</div>
+    <div class="btnrow">
+      <button class="major" id="go" data-act="advance">Perform</button>
+      <button id="reset" data-act="reset">Begin Over</button>
+    </div>
+  </div>
+
+
+  <h2>The Wall</h2>
+  <div class="wall" id="wall"></div>
+
+  <h2>Bring The Next One</h2>
+  <form id="ingest">
+    <div class="igrid">
+      <div>
+        <label for="i-title">Name</label>
+        <input id="i-title" type="text" placeholder="What it is called" maxlength="120">
+      </div>
+      <div>
+        <label for="i-type">Kind</label>
+        <select id="i-type">
+          <option value="joke">joke</option>
+          <option value="comis">comis</option>
+          <option value="facility">facility</option>
+          <option value="rite">rite stage</option>
+          <option value="note">note</option>
+        </select>
+      </div>
+      <div>
+        <label for="i-mark">Mark</label>
+        <input id="i-mark" type="text" placeholder="◈" maxlength="4" value="◈">
+      </div>
+    </div>
+    <div style="margin-top:12px">
+      <label for="i-body">The Wound</label>
+      <textarea id="i-body" placeholder="Say the thing that made it worth saying." maxlength="1200"></textarea>
+    </div>
+    <div class="ibridge">
+      <button type="submit" class="major" data-act="ingest">Hold It</button>
+      <span id="ingestmsg">The House listens.</span>
+    </div>
+    <p class="hint">Held entries are written to <code>archive/</code> as JSON and read back by the House
+    on load. Nothing is kept in the page. The House has no memory of its own &mdash; only the directory.</p>
+  </form>
+
+  <h2>Comis</h2>
+  <p class="lede" style="text-align:center">COMIS ARE OUR ORIGINALS FROM OUR LIVES IN 2025. Some of you will recognize them.</p>
+  <div class="comis" id="comis"></div>
+
+  <footer>
+    <div class="creed">Wash &middot; Glow &middot; Flush &middot; Return</div>
+    <div class="seals">&#128528; &#10084;&#65039;&#8205;&#128293; &#128702; &#127963;&#65039; &#916;&#8711;</div>
+    <div class="tiny">In manure we trust. &middot; 0=2 &middot; &#916;&#8711;707&#916;&#8711;&#8711; &middot; Earth Vector rests</div>
+  </footer>
+</div>
+
+<script src="engine.js"></script>
+</body>
+</html>

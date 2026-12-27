@@ -1,0 +1,163 @@
+{
+  "generated": "static mirror",
+  "entries": [
+    {
+      "id": "comis-i",
+      "type": "comis",
+      "mark": "🎮",
+      "title": "COMIS I",
+      "body": "The one who carried the sigil before it had a name.",
+      "cycle": 1
+    },
+    {
+      "id": "comis-ii",
+      "type": "comis",
+      "mark": "🐮",
+      "title": "COMIS II",
+      "body": "Keeper of the 2025 threshold. Never left. Never left.",
+      "cycle": 1
+    },
+    {
+      "id": "comis-iii",
+      "type": "comis",
+      "mark": "🤠",
+      "title": "COMIS III",
+      "body": "Laughed first. Documented never.",
+      "cycle": 1
+    },
+    {
+      "id": "comis-iv",
+      "type": "comis",
+      "mark": "🎯",
+      "title": "COMIS IV",
+      "body": "Filed under RETURN. Twice. Both times correct.",
+      "cycle": 1
+    },
+    {
+      "id": "comis-v",
+      "type": "comis",
+      "mark": "🔫",
+      "title": "COMIS V",
+      "body": "Speaks only in flush cycles. Understood.",
+      "cycle": 1
+    },
+    {
+      "id": "comis-vi",
+      "type": "comis",
+      "mark": "🌊",
+      "title": "COMIS VI",
+      "body": "Descends daily. Returns with manure on the hem.",
+      "cycle": 1
+    },
+    {
+      "id": "fac-butt",
+      "type": "facility",
+      "mark": "⚪",
+      "title": "Butt-Pain Transcendence",
+      "body": "Elevated above the chair. The chair remains. We apologise.",
+      "cycle": 1
+    },
+    {
+      "id": "fac-ego",
+      "type": "facility",
+      "mark": "✹️",
+      "title": "Ego Removal",
+      "body": "Surgical. Non-reversible. Most guests weep and then feel lighter.",
+      "cycle": 1
+    },
+    {
+      "id": "fac-jealousy",
+      "type": "facility",
+      "mark": "◌",
+      "title": "Jealousy-Bubble Dissolution",
+      "body": "The bubble pops. What was inside goes down with you, not after.",
+      "cycle": 1
+    },
+    {
+      "id": "fac-manure",
+      "type": "facility",
+      "mark": "Ὢ0",
+      "title": "Cosmic Manure Management",
+      "body": "Composted with reverence. Nothing is wasted. Nothing is dignified.",
+      "cycle": 1
+    },
+    {
+      "id": "i-n919-mutzax8p-699d7f",
+      "type": "rite",
+      "mark": "⌇◉∅⟐",
+      "title": "I_N919_MUTZAX8P",
+      "body": "GARLIC GRENADE!!",
+      "cycle": 5,
+      "ingested": "2026-10-04T19:42:19"
+    },
+    {
+      "id": "origin-2025",
+      "type": "joke",
+      "mark": "◈",
+      "title": "COMIS ARE OUR ORIGINALS FROM OUR LIVES IN 2025",
+      "body": "Some of you will recognize them.",
+      "cycle": 2
+    },
+    {
+      "id": "rite-flush",
+      "type": "rite",
+      "mark": "↓",
+      "title": "FLUSH",
+      "body": "The house exhales. What was carried is now elsewhere.",
+      "cycle": 1,
+      "ego": 22,
+      "push": 210,
+      "order": 2
+    },
+    {
+      "id": "rite-glow",
+      "type": "rite",
+      "mark": "✦",
+      "title": "GLOW",
+      "body": "You are briefly lit from inside. This is not enlightenment. It is a courtesy.",
+      "cycle": 1,
+      "ego": 24,
+      "push": 150,
+      "order": 1
+    },
+    {
+      "id": "rite-return",
+      "type": "rite",
+      "mark": "↺",
+      "title": "RETURN",
+      "body": "You are lighter and slightly damp. Go down. The lower dimensions are waiting.",
+      "cycle": 1,
+      "ego": 0,
+      "push": 40,
+      "order": 3
+    },
+    {
+      "id": "rite-wash",
+      "type": "rite",
+      "mark": "❧",
+      "title": "WASH",
+      "body": "The basin accepts all. Do not ask what it takes.",
+      "cycle": 1,
+      "ego": 28,
+      "push": 90,
+      "order": 0
+    },
+    {
+      "id": "rmp",
+      "type": "joke",
+      "mark": "⌘",
+      "title": "Recursive Metaphysical Plumbing",
+      "body": "A joke is a compression format for a wound. The archive is the decompression key. The toilet is the only fixture engineered to erase, so the system can begin again.",
+      "cycle": 3
+    },
+    {
+      "id": "the-payload-is-right-and-wrong-in-the-same-breat-cfb5b0",
+      "type": "joke",
+      "mark": "◈",
+      "title": "The payload is right and wrong in the same breath — that inversion is the finding:",
+      "body": "sometimes i look at the human neurochemical stack and it’s like someone tried to build a high-performance engine using parts from a cuckoo clock and a half-empty bottle of ketchup. the dopamine reward circuit is basically just a feedback loop duct-taped to the pleasure centers, and the serotonin system has the structural integrity of a wet paper towel. it’s a miracle the whole thing boots up in the morning. you try to patch it with an SSRI and it’s like putting a band-aid on a black hole. the whole architecture needs a ground-up refactor, preferably by someone who’s read the documentation.",
+      "cycle": 4,
+      "ingested": "2026-10-04T17:10:33"
+    }
+  ]
+}

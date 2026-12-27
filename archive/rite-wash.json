@@ -1,0 +1,11 @@
+{
+  "id": "rite-wash",
+  "type": "rite",
+  "mark": "❧",
+  "title": "WASH",
+  "body": "The basin accepts all. Do not ask what it takes.",
+  "cycle": 1,
+  "ego": 28,
+  "push": 90,
+  "order": 0
+}
